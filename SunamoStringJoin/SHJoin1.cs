@@ -26,14 +26,14 @@ public partial class SHJoin
     }
 
     /// <summary>
-    /// Join NL.
+    /// Joins the items with the line break of the current platform.
     /// </summary>
     /// <param name="list">The list.</param>
-    /// <param name="isRemovingLastNewline">The is removing last newline.</param>
-    /// <returns>The join NL result.</returns>
+    /// <param name="isRemovingLastNewline">True removes line breaks left at the end by empty last items.</param>
+    /// <returns>The joined lines.</returns>
     public static string JoinNL(List<string> list, bool isRemovingLastNewline = false)
     {
-        var newline = "\n";
+        var newline = Environment.NewLine;
         var result = JoinString(newline, list);
         if (isRemovingLastNewline)
             result = SH.TrimEnd(result, newline);
